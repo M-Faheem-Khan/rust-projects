@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown Rendering Test</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --code-bg: #f4f4f5;
+      --max-width: 720px;
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #09090b;
+        --surface: #18181b;
+        --text: #fafafa;
+        --muted: #a1a1aa;
+        --border: #27272a;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --code-bg: #27272a;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+      padding-block: 1.25rem;
+    }
+
+    .site-header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .site-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-nav {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .site-nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="page"] {
+      color: var(--text);
+    }
+
+    main.container {
+      padding-block: 2.5rem 4rem;
+    }
+
+    .post-list {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .post-card {
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-card:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .post-meta {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .post-title {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .post-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .post-title a:hover {
+      color: var(--accent);
+    }
+
+    .post-excerpt {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .prose {
+      font-family: var(--font-serif);
+      font-size: 1.125rem;
+      line-height: 1.8;
+    }
+
+    .prose h2,
+    .prose h3 {
+      font-family: var(--font-sans);
+      line-height: 1.3;
+      margin-top: 2.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .prose a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+    }
+
+    .prose a:hover {
+      color: var(--accent-hover);
+    }
+
+    .prose blockquote {
+      margin: 1.75rem 0;
+      padding-left: 1.25rem;
+      border-left: 3px solid var(--border);
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .prose img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      margin-block: 1.75rem;
+    }
+
+    .prose code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background-color: var(--code-bg);
+      padding: 0.15em 0.35em;
+      border-radius: 4px;
+    }
+
+    .prose pre {
+      overflow-x: auto;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius);
+      background-color: var(--code-bg);
+      border: 1px solid var(--border);
+      line-height: 1.5;
+    }
+
+    .prose pre code {
+      background: none;
+      padding: 0;
+      font-size: 0.875rem;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 2rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="site-title"><a href="/">Static Blog</a></p>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/posts">posts</a><a href="/">home</a><a href="/tags">tags</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article>
+      <h1 class="post-title">Markdown Rendering Test</h1>
+      <div class="post-meta">
+        <time datetime="2026-12-18">December 12, 2026</time>
+        <span>·</span>
+        <span>Google Gemini, Faheem Khan</span>
+        <span>·</span>
+        <span>ai-generated, markdown, rust, example</span>
+      </div>
+      <div class="prose">
+        <blockquote >"A kitchen-sink sample document to verify headings, prose spacing, blockquotes, code blocks, tables, and inline formatting."</blockquote>
+      </div>
+      <hr />
+      <div class="prose">
+        <p>This is a sample paragraph written in Markdown to test how your static blog shell renders body copy. It includes <strong>bold text</strong>, <em>italic text</em>, <em><strong>bold and italic text</strong></em>, <del>strikethrough</del>, and an <a href="https://example.com">inline link</a> to verify accent and hover colors.</p>
+<h2>Typography &amp; Headings</h2>
+<p>Using semantic headings establishes a clear visual hierarchy inside your <code>.prose</code> container.</p>
+<h3>Lists &amp; Task Items</h3>
+<p>Unordered list:</p>
+<ul>
+<li>Semantic HTML for accessibility and longevity</li>
+<li>CSS custom properties for effortless theming</li>
+<li>Zero client-side JavaScript required</li>
+</ul>
+<p>Ordered list:</p>
+<ol>
+<li>Write content in Markdown</li>
+<li>Convert Markdown to HTML</li>
+<li>Wrap the output in your static HTML shell</li>
+</ol>
+<p>Task list:</p>
+<ul>
+<li><input type="checkbox" disabled="" checked="" /> Create base CSS layout</li>
+<li><input type="checkbox" disabled="" checked="" /> Add dark mode support</li>
+<li><input type="checkbox" disabled="" /> Verify Markdown rendering</li>
+</ul>
+<h2>Blockquotes &amp; Inline Code</h2>
+<blockquote>
+<p>&quot;Good design is as little design as possible.&quot; — Dieter Rams</p>
+</blockquote>
+<p>You can also highlight inline code snippets like <code>const theme = 'dark';</code> or reference CSS variables such as <code>--max-width</code>.</p>
+<h2>Code Block</h2>
+<p>Here is a fenced code block to test syntax spacing, horizontal scrolling, and contrast in both light and dark modes:</p>
+<pre><code class="language-javascript">function formatPostDate(dateString) {
+  const options = { year: 'numeric', month: 'long', day: 'numeric' };
+  return new Date(dateString).toLocaleDateString('en-US', options);
+}
+
+console.log(formatPostDate('2026-12-24'));
+</code></pre>
+<h2>Table</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Element</th>
+<th align="left">CSS Selector</th>
+<th align="center">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Body copy</td>
+<td align="left"><code>.prose</code></td>
+<td align="center">Ready</td>
+</tr>
+<tr>
+<td align="left">Inline code</td>
+<td align="left"><code>.prose code</code></td>
+<td align="center">Ready</td>
+</tr>
+<tr>
+<td align="left">Preformatted block</td>
+<td align="left"><code>.prose pre</code></td>
+<td align="center">Ready</td>
+</tr>
+<tr>
+<td align="left">Blockquote</td>
+<td align="left"><code>.prose blockquote</code></td>
+<td align="center">Ready</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>Image</h3>
+<h4>Inserted at compile time</h4>
+<p><img src="./assets/damir-omerovic-UMaGtammiSI-unsplash.jpg" alt="Other worlds" /></p>
+<p><em>Other worlds by <a href="https://unsplash.com/@odamire">Damir Omerović</a></em></p>
+<h4>Externally Loaded</h4>
+<p><img src="https://images.unsplash.com/photo-1787894565548-0df8b29874bb" alt="A starry night sky with meteor streaks above dark mountains and a reflective lake." /></p>
+<p><em>A starry night sky with meteor streaks above dark mountains and a reflective lake. (Glacier National Park, Montana, USA) by <a href="https://unsplash.com/@ryankim246">Ryan Kim</a></em></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Made for the 🕸️ with 🦀.</p>
+    </div>
+  </footer>
+</body>
+
+</html>
