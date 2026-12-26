@@ -145,4 +145,4 @@ The unit tests cover frontmatter parsing (CRLF, `---` inside values, missing fen
 
 
 ## AI Notice
-README.md was written using Claude. There are suggestion by Claude/Gemini but were implemented by human.
+README.md was written using Claude. There are suggestion by Claude/Gemini implemented.
