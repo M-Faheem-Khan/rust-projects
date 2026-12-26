@@ -119,4 +119,4 @@ Everything in `content/assets/` is copied recursively to `public/assets/`. Refer
 
 
 ## AI Notice
-README.md was written using Claude.
+README.md was written using Claude. There are suggestion by Claude/Gemini but were implemented by human.
