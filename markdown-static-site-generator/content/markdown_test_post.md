@@ -1,9 +1,9 @@
 ---
-@title: Markdown Rendering Test
-@date: December 12, 2026
-@author: Google Gemini, Faheem Khan
-@tags: ai-generated,markdown,rust,example
-@description: "A kitchen-sink sample document to verify headings, prose spacing, blockquotes, code blocks, tables, and inline formatting."
+title: "Markdown Rendering Test"
+date: "December 12, 2026"
+author: "Google Gemini, Faheem Khan"
+tags: [ai-generated,markdown,rust,example]
+description: "A kitchen-sink sample document to verify headings, prose spacing, blockquotes, code blocks, tables, and inline formatting."
 ---
 
 This is a sample paragraph written in Markdown to test how your static blog shell renders body copy. It includes **bold text**, *italic text*, ***bold and italic text***, ~~strikethrough~~, and an [inline link](https://example.com) to verify accent and hover colors.

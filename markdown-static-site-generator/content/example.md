@@ -1,10 +1,10 @@
------
-@author: m-faheem-khan
-@title: Example Page
-@date: December 18, 2026
-@description: This is an example page created for the markdown static site generator for demonstration.
-@tags: tag1,tag2,tag3
------
+---
+author: "m-faheem-khan"
+title: "Example Page"
+date: "December 18, 2026"
+description: "This is an example page created for the markdown static site generator for demonstration."
+tags: [tag1,tag2,tag3]
+---
 
 # Github Flavored Markdown(GFM)
 
