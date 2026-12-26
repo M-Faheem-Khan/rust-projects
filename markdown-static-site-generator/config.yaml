@@ -1,0 +1,9 @@
+menu:
+  home: /
+  posts: /posts
+  tags: /tags
+author: bob the builder
+footer: Made for the 🕸️ with 🦀.
+theme: content/themes/post.html
+content: content
+title: Static Blog
