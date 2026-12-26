@@ -15,26 +15,13 @@ pub mod models {
     #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
     pub struct Page {
         pub author: String,
+        #[serde(default)]
         pub content: String,
         pub date: String,
         pub description: String,
         pub tags: Vec<String>,
         pub title: String,
+        #[serde(default)]
         pub path: String,
-    }
-
-    impl Page {
-        pub const FIELD_COUNT: usize = 8;
-        pub fn default() -> Page {
-            Page {
-                author: String::new(),
-                content: String::new(),
-                date: String::new(),
-                description: String::new(),
-                title: String::new(),
-                tags: Vec::new(),
-                path: String::new(),
-            }
-        }
     }
 }

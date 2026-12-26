@@ -20,7 +20,7 @@ pub mod lib {
         copy_assets_dir_if_exists(&to, &from);
 
         let config_str = std::fs::read_to_string(config_path).unwrap();
-        let mut config: Config = serde_json::from_str(&config_str).unwrap();
+        let mut config: Config = yaml_serde::from_str(&config_str).unwrap();
         let theme: String = std::fs::read_to_string(&config.theme).unwrap();
 
         let headers: String = build_headers(&config.menu);
@@ -70,7 +70,7 @@ pub mod lib {
                 }
             }
         }
-        println!("{:?}", config.pages.len());
+        println!("{:?} pages were written.", config.pages.len());
     }
 
     fn build_headers(headers: &HashMap<String, String>) -> String {
