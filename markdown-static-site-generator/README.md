@@ -30,6 +30,7 @@ cargo run -- config.yaml
 └── src/
     ├── main.rs            # CLI entry point
     ├── lib.rs             # build pipeline
+    ├── errors.rs          # SsgError type
     ├── models.rs          # Config and Page structs
     └── page/page.rs       # frontmatter + markdown parsing
 ```
@@ -76,7 +77,9 @@ tags: [tag1, tag2, tag3]
 Body written in **GitHub Flavored Markdown**.
 ```
 
-`author`, `date`, `description`, `tags` and `title` are required. The body is rendered with GFM, so tables, task lists, strikethrough and fenced code blocks work.
+`author`, `date`, `description`, `tags` and `title` are required. The frontmatter ends at the first line that is exactly `---`, so `---` inside a value is fine. The body is rendered with GFM, so tables, task lists, strikethrough and fenced code blocks work.
+
+Every `.md` file under `content/` is published as a page, including a `README.md`. Keep non-page documents out of that directory.
 
 ### Output paths
 
@@ -105,10 +108,33 @@ A ready-made theme is in `content/themes/post.html`. It has light and dark modes
 
 Everything in `content/assets/` is copied recursively to `public/assets/`. Reference images in markdown as `assets/<file>`.
 
+## Errors
+
+Problems are reported on stderr with the file that caused them, and the process exits non-zero:
+
+```
+error: content/post.md: bad frontmatter: missing closing --- fence
+```
+
+| Exit code | Meaning                                          |
+| --------- | ------------------------------------------------ |
+| `0`       | Build succeeded                                  |
+| `1`       | Build failed (I/O, YAML, frontmatter or markdown error) |
+| `2`       | Wrong arguments; usage is printed                |
+
+A missing `content/assets/` directory is not an error and is skipped.
+
+## Testing
+
+```bash
+cargo test
+```
+
+The unit tests cover frontmatter parsing (CRLF, `---` inside values, missing fences, missing fields), markdown rendering, theme placeholder substitution, menu links and asset copying.
+
 ## Known Limitations
 
-- Errors in config or frontmatter currently panic rather than print a friendly message.
-- `content/assets/` must exist, or the build panics.
+- The build stops at the first page that fails; other pages are not reported.
 - Menu links are lowercased with spaces replaced by `_`, and they have no `.html` suffix. Serve `public/` with a server that resolves extensionless paths, or link directly to the page.
 - The `posts` and `tags` menu entries in the example config have no generated index pages yet.
 
