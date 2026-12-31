@@ -1,4 +1,8 @@
-use crate::models::{ApplicationState, Mode, Screen};
+use crate::models::{
+    ApplicationState,
+    Mode::{self, NORMAL},
+    Screen, Todo,
+};
 use crossterm::event::KeyEvent;
 use ratatui::crossterm::event::{self};
 
@@ -15,7 +19,12 @@ pub fn handle_normal_mode_keyboard_input(
             'g' => application_state.list_state.select_last(),
             'G' => application_state.list_state.select_first(),
 
-            // Help Screen
+            // Screens
+            'a' => {
+                application_state.active_mode = Mode::INPUT;
+                application_state.status = String::from(":");
+            }
+
             'h' => {
                 application_state.active_screen = Screen::HELP;
                 application_state.active_mode = Mode::HELP;
@@ -65,6 +74,45 @@ pub fn handle_help_mode_keyboard_input(
             'q' => return true,
 
             _ => {}
+        },
+        _ => {}
+    }
+
+    return false;
+}
+
+pub fn handle_input_mode_keyboard_input(
+    key: KeyEvent,
+    application_state: &mut ApplicationState,
+) -> bool {
+    match key.code {
+        event::KeyCode::Esc => {
+            application_state.active_mode = NORMAL;
+            application_state.status = String::from("Mode: NORMAL");
+            application_state.input.clear();
+            application_state.cursor = 0;
+        }
+        event::KeyCode::Backspace => {
+            application_state.input.pop();
+            application_state.status =
+                format!("{} {}", application_state.status, application_state.input);
+        }
+        event::KeyCode::Enter => {
+            application_state.list_items.push(Todo {
+                is_done: false,
+                todo: application_state.input.clone().trim().to_string(),
+            });
+            application_state.active_mode = NORMAL;
+            application_state.input.clear();
+            application_state.cursor = 0;
+            application_state.status = String::from(":");
+        }
+        event::KeyCode::Char(char) => match char {
+            _ => {
+                application_state.input.push(char);
+                application_state.status =
+                    format!("{} {}", application_state.status, application_state.input);
+            }
         },
         _ => {}
     }

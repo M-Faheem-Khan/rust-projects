@@ -6,7 +6,7 @@ Using Ratatui framework built a todo list manager.
 - [x] Display a List
 - [ ] Modify List Items
     - [x] Select/Deselect
-    - [ ] Add(user input)
+    - [x] Add(user input)
     - [x] Toggle Completion Status
     - [x] Delete
 - [x] Screens

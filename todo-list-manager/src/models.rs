@@ -1,15 +1,16 @@
 use ratatui::widgets::ListState;
 
-#[derive(PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq)]
 pub enum Screen {
     DEFAULT,
     HELP,
 }
 
-#[derive(PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq)]
 pub enum Mode {
     HELP,
     NORMAL,
+    INPUT,
 }
 
 pub struct ApplicationState {
@@ -17,6 +18,9 @@ pub struct ApplicationState {
     pub list_state: ListState,
     pub active_screen: Screen,
     pub active_mode: Mode,
+    pub input: String,
+    pub status: String,
+    pub cursor: usize,
 }
 
 impl ApplicationState {
@@ -26,6 +30,9 @@ impl ApplicationState {
             list_state: ListState::default(),
             active_screen: Screen::DEFAULT,
             active_mode: Mode::NORMAL,
+            input: String::new(),
+            status: String::from("Mode: NORMAL"),
+            cursor: 0,
         };
     }
 }
