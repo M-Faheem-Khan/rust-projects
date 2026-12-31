@@ -9,7 +9,9 @@ Using Ratatui framework built a todo list manager.
     - [ ] Add(user input)
     - [x] Toggle Completion Status
     - [x] Delete
-- [ ] Show Instructions(Help, How to use, etc.)
+- [x] Screens
+    - [x] View/Modify Todo List
+    - [x] Show Instructions(Help, How to use, etc.)
 
 ## Movement
 - `g` -> Select Last Item on List  
@@ -18,6 +20,7 @@ Using Ratatui framework built a todo list manager.
 - `j` -> Down  
 - `x` -> Toggle Status(Complete/Todo)  
 - `d` -> Delete  
+- `h` -> Toggle Help
 
 ![Screenshot](./assets/image.png)
 
