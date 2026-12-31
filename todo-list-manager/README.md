@@ -19,5 +19,6 @@ Using Ratatui framework built a todo list manager.
 - `x` -> Toggle Status(Complete/Todo)  
 - `d` -> Delete  
 
+![Screenshot](./assets/image.png)
 
 <!-- EOF -->
