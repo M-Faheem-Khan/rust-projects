@@ -1,10 +1,10 @@
-# Todo List Manager(In-Progress)
+# Todo List Manager
 
 Using Ratatui framework built a todo list manager.
 
 ## Progress Checklist
 - [x] Display a List
-- [ ] Modify List Items
+- [x] Modify List Items
     - [x] Select/Deselect
     - [x] Add(user input)
     - [x] Toggle Completion Status
@@ -13,14 +13,21 @@ Using Ratatui framework built a todo list manager.
     - [x] View/Modify Todo List
     - [x] Show Instructions(Help, How to use, etc.)
 
+# Keyboard Inputs
+## Help
+- `h` -> Toggle Help
+- `ESC` -> Exit INPUT/HELP Mode or Quit application in NORMAL Mode.
+
+## Actions
+- `a` -> Add New todo item  
+- `d` -> Delete todo item 
+- `x` -> Toggle Status(Complete/Todo)  
+
 ## Movement
-- `g` -> Select Last Item on List  
-- `g` -> Select First Item on List  
 - `k` -> Up  
 - `j` -> Down  
-- `x` -> Toggle Status(Complete/Todo)  
-- `d` -> Delete  
-- `h` -> Toggle Help
+- `g` -> Select Last Item on List  
+- `G` -> Select First Item on List  
 
 ![Screenshot](./assets/image.png)
 
