@@ -3,14 +3,14 @@ mod models;
 mod render;
 
 use color_eyre::install;
-use models::ApplicationState;
+use models::{ApplicationState, Mode};
 use ratatui::{
     DefaultTerminal,
     crossterm::event::{self, Event},
     init, restore,
 };
 
-use crate::events::handle_keyboard_input;
+use crate::events::{handle_help_mode_keyboard_input, handle_normal_mode_keyboard_input};
 use crate::render::render_callback;
 
 fn main() -> Result<(), Box<dyn std::error::Error + 'static>> {
@@ -32,8 +32,14 @@ fn run(
     loop {
         terminal.draw(|f| render_callback(f, application_state))?;
         if let Event::Key(key) = event::read()? {
-            if handle_keyboard_input(key, application_state) {
-                break;
+            if application_state.active_mode == Mode::NORMAL {
+                if handle_normal_mode_keyboard_input(key, application_state) {
+                    break;
+                }
+            } else if application_state.active_mode == Mode::HELP {
+                if handle_help_mode_keyboard_input(key, application_state) {
+                    break;
+                }
             }
         };
     }
