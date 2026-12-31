@@ -29,6 +29,10 @@ Using Ratatui framework built a todo list manager.
 - `g` -> Select Last Item on List  
 - `G` -> Select First Item on List  
 
-![Screenshot](./assets/image.png)
+# Screenshots
+## Default Screen
+![Default](./assets/image.png)
+## Help Screen
+![Help](./assets/help.png)
 
 <!-- EOF -->

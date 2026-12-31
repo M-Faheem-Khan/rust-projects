@@ -26,7 +26,7 @@ pub struct ApplicationState {
 impl ApplicationState {
     pub fn default() -> ApplicationState {
         return ApplicationState {
-            list_items: Vec::from_fn(10, |i| Todo::default(i)),
+            list_items: Vec::from_fn(5, |i| Todo::default(i)),
             list_state: ListState::default(),
             active_screen: Screen::DEFAULT,
             active_mode: Mode::NORMAL,
